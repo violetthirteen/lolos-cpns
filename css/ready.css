@@ -2,6 +2,44 @@
    Kesiapan CPNS, hero ringkas, riwayat tryout & riwayat belajar
    ========================================================================== */
 
+/* ---------- Beranda ringkas ---------- */
+
+.home-page {
+  padding-top: 1rem;
+}
+
+.home-page > .container {
+  width: min(760px, 100% - 2rem);
+}
+
+.home-top {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-greeting {
+  padding: 0.1rem 0;
+}
+
+.home-greeting .eyebrow {
+  margin-bottom: 0.3rem;
+}
+
+.home-greeting h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.home-page .section {
+  margin-top: 1rem;
+}
+
+.home-page #continue-section[hidden] {
+  display: none;
+}
+
 /* ---------- Hero ringkas ---------- */
 
 .hero-v2 .hero-desc {
@@ -161,8 +199,8 @@
 .ready-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .ready-detail-link {
