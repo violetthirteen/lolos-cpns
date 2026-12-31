@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Materi SKD — Lolos CPNS</title>
+  <meta name="description" content="Materi SKD CPNS ringkas dan terarah: TWK, TIU, dan TKP. Dilengkapi poin kunci, tips ujian, dan latihan soal.">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages-home-materi.css">
+  <link rel="stylesheet" href="css/pages-lms.css">
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      try {
+        var auth = JSON.parse(localStorage.getItem("lolos-cpns:auth") || "null");
+        var key = "lolos-cpns:v1" + (auth && auth.u ? ":" + auth.u : "");
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        var theme = saved && saved.settings && saved.settings.theme;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body data-page="materi">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Lolos CPNS — Beranda">
+        <span class="brand-mark" data-icon="logo"></span>
+        <span class="brand-text">
+          <strong>Lolos CPNS</strong>
+          <small>Belajar SKD terarah</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html"><span data-icon="home"></span>Beranda</a>
+        <a class="nav-link" href="materi.html" aria-current="page"><span data-icon="book"></span>Materi</a>
+        <a class="nav-link" href="video.html"><span data-icon="video"></span>Video</a>
+        <a class="nav-link" href="tryout.html"><span data-icon="clipboard"></span>Tryout</a>
+        <a class="nav-link" href="progres.html"><span data-icon="chart"></span>Progres</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Ganti tema">Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="container page-head" id="materi-page-head">
+      <span class="eyebrow">Perpustakaan materi</span>
+      <h1>Materi SKD yang <span class="grad-text">ringkas dan terarah</span></h1>
+      <p>Pelajari konsep inti tiap kategori lewat penjelasan singkat, poin kunci, dan tips ujian. Tandai materi yang sudah selesai agar progresmu tercatat.</p>
+    </section>
+
+    <section class="container" id="materi-view" aria-label="Daftar materi">
+      <div class="toolbar card">
+        <label class="search-field">
+          <span class="sr-only">Cari materi</span>
+          <span class="search-icon" data-icon="search"></span>
+          <input type="search" id="materi-search" placeholder="Cari judul, topik, atau kata kunci..." autocomplete="off">
+        </label>
+        <div class="filter-chips" id="materi-filters" role="group" aria-label="Filter kategori materi">
+          <button type="button" class="filter-chip" data-kategori="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-chip" data-kategori="TWK" aria-pressed="false">TWK</button>
+          <button type="button" class="filter-chip" data-kategori="TIU" aria-pressed="false">TIU</button>
+          <button type="button" class="filter-chip" data-kategori="TKP" aria-pressed="false">TKP</button>
+        </div>
+      </div>
+      <p class="result-count" id="materi-count" aria-live="polite"></p>
+      <div class="material-grid" id="materi-list"></div>
+      <div id="materi-empty" hidden></div>
+    </section>
+
+    <section class="container" id="materi-detail" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" data-icon="logo"></span>
+        <div>
+          <strong>Lolos CPNS</strong>
+          <span>Belajar SKD lebih terarah</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Tautan footer">
+        <a href="index.html">Beranda</a>
+        <a href="materi.html">Materi</a>
+        <a href="video.html">Video</a>
+        <a href="tryout.html">Tryout</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+      <p class="footer-note">Media belajar mandiri, bukan situs resmi BKN atau Kementerian PANRB. Materi dan soal disusun orisinal untuk pembelajaran.</p>
+      <p class="footer-copy">© <span data-year>2026</span> Lolos CPNS • Progres tersimpan di perangkatmu.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="index.html"><span data-icon="home"></span><span>Beranda</span></a>
+    <a href="materi.html" aria-current="page"><span data-icon="book"></span><span>Materi</span></a>
+    <a href="video.html"><span data-icon="video"></span><span>Video</span></a>
+    <a href="tryout.html"><span data-icon="clipboard"></span><span>Tryout</span></a>
+    <a href="progres.html"><span data-icon="chart"></span><span>Progres</span></a>
+  </nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/materi.js"></script>
+</body>
+</html>

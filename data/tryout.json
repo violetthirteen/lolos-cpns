@@ -1,0 +1,127 @@
+[
+  {
+    "id": "mini-skd",
+    "mode": "tryout",
+    "title": "Tryout Mini SKD",
+    "shortTitle": "Tryout Mini",
+    "description": "Simulasi singkat 15 soal lintas TWK, TIU, dan TKP dengan timer 15 menit.",
+    "durationMinutes": 15,
+    "questionCount": 15,
+    "composition": {
+      "TWK": 5,
+      "TIU": 5,
+      "TKP": 5
+    },
+    "category": null,
+    "categories": [
+      "TWK",
+      "TIU",
+      "TKP"
+    ],
+    "thresholds": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 74
+    },
+    "label": "Lengkap",
+    "featured": true
+  },
+  {
+    "id": "tryout-lengkap",
+    "mode": "tryout",
+    "title": "Tryout SKD Lengkap",
+    "shortTitle": "Tryout Lengkap",
+    "description": "Simulasi penuh 100 soal: 30 TWK, 35 TIU, 35 TKP dalam 100 menit.",
+    "durationMinutes": 100,
+    "questionCount": 100,
+    "composition": {
+      "TWK": 30,
+      "TIU": 35,
+      "TKP": 35
+    },
+    "category": null,
+    "categories": [
+      "TWK",
+      "TIU",
+      "TKP"
+    ],
+    "thresholds": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 74
+    },
+    "label": "Simulasi penuh",
+    "featured": false
+  },
+  {
+    "id": "latihan-twk",
+    "mode": "practice",
+    "title": "Latihan TWK",
+    "shortTitle": "Latihan TWK",
+    "description": "10 soal acak TWK: Pancasila, UUD 1945, kebangsaan, dan bahasa negara.",
+    "durationMinutes": 10,
+    "questionCount": 10,
+    "category": "TWK",
+    "categories": [
+      "TWK"
+    ],
+    "thresholds": null,
+    "label": "Fokus",
+    "featured": false
+  },
+  {
+    "id": "latihan-tiu",
+    "mode": "practice",
+    "title": "Latihan TIU",
+    "shortTitle": "Latihan TIU",
+    "description": "10 soal acak TIU: verbal, numerik, deret, dan penalaran.",
+    "durationMinutes": 10,
+    "questionCount": 10,
+    "category": "TIU",
+    "categories": [
+      "TIU"
+    ],
+    "thresholds": null,
+    "label": "Fokus",
+    "featured": false
+  },
+  {
+    "id": "latihan-tkp",
+    "mode": "practice",
+    "title": "Latihan TKP",
+    "shortTitle": "Latihan TKP",
+    "description": "10 soal acak TKP berbobot: pelayanan, integritas, kolaborasi, dan adaptasi.",
+    "durationMinutes": 10,
+    "questionCount": 10,
+    "category": "TKP",
+    "categories": [
+      "TKP"
+    ],
+    "thresholds": null,
+    "label": "Fokus",
+    "featured": false
+  },
+  {
+    "id": "latihan-campuran",
+    "mode": "practice",
+    "title": "Latihan Campuran",
+    "shortTitle": "Latihan Campuran",
+    "description": "10 soal acak lintas TWK, TIU, dan TKP. Cocok untuk pemanasan cepat.",
+    "durationMinutes": 10,
+    "questionCount": 10,
+    "composition": {
+      "TWK": 3,
+      "TIU": 4,
+      "TKP": 3
+    },
+    "category": null,
+    "categories": [
+      "TWK",
+      "TIU",
+      "TKP"
+    ],
+    "thresholds": null,
+    "label": "Cepat",
+    "featured": false
+  }
+]

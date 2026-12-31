@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-auth-public="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Masuk — Lolos CPNS</title>
+  <meta name="description" content="Halaman masuk Lolos CPNS. Gunakan username dan password yang diberikan untuk membuka materi, latihan, dan tryout SKD CPNS.">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      var user = window.Auth && window.Auth.getUser();
+      if (user) {
+        location.replace(window.Auth.safeNext(location.search));
+        return;
+      }
+      try {
+        var auth = JSON.parse(localStorage.getItem("lolos-cpns:auth") || "null");
+        var key = "lolos-cpns:v1" + (auth && auth.u ? ":" + auth.u : "");
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        var theme = saved && saved.settings && saved.settings.theme;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body data-page="login">
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-brand">
+        <img src="icons/icon.svg" width="52" height="52" alt="">
+        <div>
+          <strong>Lolos CPNS</strong>
+          <span>Belajar SKD terarah</span>
+        </div>
+      </div>
+
+      <h1 id="login-title">Masuk ke akunmu</h1>
+      <p class="login-lead">Halaman ini khusus pengguna terdaftar. Gunakan username dan password yang sudah diberikan untuk melanjutkan belajar.</p>
+
+      <form class="login-form" id="login-form" novalidate>
+        <div class="login-field">
+          <label for="login-username">Username</label>
+          <div class="login-input-wrap">
+            <input class="login-input" id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Masukkan username" required autofocus>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="login-password">Password</label>
+          <div class="login-input-wrap">
+            <input class="login-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+            <button type="button" class="login-eye" id="login-eye" aria-label="Tampilkan password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="login-error" id="login-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+          <span>Masuk</span>
+        </button>
+      </form>
+
+      <div class="login-foot">
+        <span>Akses pribadi untuk <strong>2 pengguna</strong> terdaftar.</span>
+        <button type="button" class="login-theme" id="login-theme" aria-label="Ganti tema">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var form = document.getElementById("login-form");
+      var username = document.getElementById("login-username");
+      var password = document.getElementById("login-password");
+      var errorBox = document.getElementById("login-error");
+      var submit = document.getElementById("login-submit");
+      var eye = document.getElementById("login-eye");
+      var themeBtn = document.getElementById("login-theme");
+      var next = window.Auth.safeNext(location.search);
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+      }
+
+      function clearError() {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+      }
+
+      function syncThemeIcon() {
+        var light = document.documentElement.dataset.theme === "light";
+        themeBtn.setAttribute("aria-label", light ? "Ganti ke mode gelap" : "Ganti ke mode terang");
+        themeBtn.innerHTML = light
+          ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+      }
+
+      function applyTheme(theme) {
+        var safe = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = safe;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", safe === "light" ? "#fafafa" : "#000000");
+        syncThemeIcon();
+      }
+
+      try {
+        var tempKey = "lolos-cpns:login-theme";
+        var saved = localStorage.getItem(tempKey);
+        if (saved === "light" || saved === "dark") applyTheme(saved);
+        else syncThemeIcon();
+        themeBtn.addEventListener("click", function () {
+          var nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+          applyTheme(nextTheme);
+          localStorage.setItem(tempKey, nextTheme);
+        });
+      } catch (error) {
+        syncThemeIcon();
+      }
+
+      eye.addEventListener("click", function () {
+        var show = password.type === "password";
+        password.type = show ? "text" : "password";
+        eye.setAttribute("aria-pressed", show ? "true" : "false");
+        eye.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+        password.focus();
+      });
+
+      username.addEventListener("input", clearError);
+      password.addEventListener("input", clearError);
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearError();
+        var u = username.value.trim();
+        var p = password.value;
+        if (!u || !p) {
+          showError("Isi username dan password terlebih dahulu.");
+          if (!u) username.focus();
+          else password.focus();
+          return;
+        }
+        submit.disabled = true;
+        submit.querySelector("span").textContent = "Memeriksa...";
+        setTimeout(function () {
+          var result = window.Auth.login(u, p);
+          if (result.ok) {
+            try {
+              localStorage.removeItem("lolos-cpns:login-theme");
+            } catch (error) {
+              /* abaikan */
+            }
+            location.replace(next);
+            return;
+          }
+          submit.disabled = false;
+          submit.querySelector("span").textContent = "Masuk";
+          showError(result.message || "Username atau password salah.");
+          password.value = "";
+          password.focus();
+        }, 120);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "deret-angka",
+    "title": "Bongkar 3 Pola Deret Angka & Huruf",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "materi": "tiu-pola-bilangan",
+    "description": "Kenali tiga pola deret angka dan huruf yang sering muncul di TIU, lalu temukan suku berikutnya tanpa menghitung lama.",
+    "youtubeId": "ZdsBCCLvxA4",
+    "channel": "AL",
+    "durationSec": 75,
+    "points": [
+      "Cek selisih atau rasio antar suku terlebih dahulu.",
+      "Kalau belum ketemu, coba pola bertingkat atau loncat (ganjil-genap).",
+      "Untuk deret huruf, ubah huruf ke urutan alfabet lalu cari polanya."
+    ]
+  },
+  {
+    "id": "kecepatan-jarak-waktu",
+    "title": "Rumus Kilat Jarak, Kecepatan & Waktu",
+    "category": "TIU",
+    "topic": "Kecepatan & Jarak",
+    "materi": "tiu-kecepatan-jarak-waktu",
+    "description": "Satu hubungan rumus untuk soal jarak, kecepatan, waktu, termasuk kasus menyusul dan waktu berhenti.",
+    "youtubeId": "Ztn5fuj_Kxk",
+    "channel": "AL",
+    "durationSec": 98,
+    "points": [
+      "Ingat J = K × W, lalu turunkan K = J ÷ W dan W = J ÷ K.",
+      "Samakan satuan sebelum menghitung (km/jam, m/detik, menit, jam).",
+      "Saat menyusul gunakan selisih kecepatan; saat berpapasan jumlahkan kecepatan."
+    ]
+  },
+  {
+    "id": "untung-rugi-diskon",
+    "title": "Jangan Salah Bagi: Untung, Rugi & Diskon",
+    "category": "TIU",
+    "topic": "Persen & Aritmetika Sosial",
+    "materi": "tiu-untung-rugi-persen",
+    "description": "Trik cepat menghitung persentase untung-rugi dan diskon, plus jebakan pembagi yang sering bikin salah.",
+    "youtubeId": "7AhTnd1M4Iw",
+    "channel": "AL",
+    "durationSec": 99,
+    "points": [
+      "Untung atau rugi = harga jual − harga beli.",
+      "Persentase untung/rugi dibagi harga beli, bukan harga jual.",
+      "Diskon berurutan dihitung dengan mengalikan faktor diskonnya, bukan menjumlahkan persennya."
+    ]
+  },
+  {
+    "id": "perbandingan-kuantitatif",
+    "title": "Perbandingan Variabel X dan Y",
+    "category": "TIU",
+    "topic": "Perbandingan Kuantitatif",
+    "materi": "tiu-perbandingan-kuantitatif",
+    "description": "Latihan singkat menentukan hubungan kuantitas X dan Y dengan substitusi angka dan penyederhanaan aljabar.",
+    "youtubeId": "F_VqcJE6-NQ",
+    "channel": "BELABAR",
+    "durationSec": 75,
+    "points": [
+      "Uji dengan angka sederhana untuk melihat hubungan X dan Y.",
+      "Kalau hasil berubah-ubah dan tidak konsisten, jawabannya tidak dapat ditentukan.",
+      "Sederhanakan bentuk aljabar sebelum membandingkan."
+    ]
+  },
+  {
+    "id": "silogisme",
+    "title": "Cara Menjawab Silogisme Tanpa Terjebak Asumsi",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "materi": "tiu-penalaran-verbal",
+    "description": "Pahami pola penarikan kesimpulan dan hindari asumsi yang bikin jawaban silogisme salah.",
+    "youtubeId": "kYxz9VwbJ6A",
+    "channel": "AL",
+    "durationSec": 68,
+    "points": [
+      "Gunakan modus ponens, modus tollens, dan silogisme berantai.",
+      "Jangan membalik implikasi: “jika p maka q” tidak sama dengan “jika q maka p”.",
+      "Pilih kesimpulan yang pasti benar berdasarkan premis, bukan dugaan."
+    ]
+  },
+  {
+    "id": "penalaran-analitis",
+    "title": "Taklukkan Penalaran Analitis & Meja Bundar",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "materi": "tiu-penalaran-analitis",
+    "description": "Cara cepat mengolah cerita panjang menjadi tabel atau posisi, tanpa membaca ulang dari awal.",
+    "youtubeId": "v0sJ48gYtxg",
+    "channel": "AL",
+    "durationSec": 71,
+    "points": [
+      "Gambar posisi atau tabel, lalu isi informasi yang pasti lebih dulu.",
+      "Mulai dari syarat yang paling mengikat.",
+      "Coret kemungkinan yang melanggar syarat, lalu cek ulang jawaban."
+    ]
+  },
+  {
+    "id": "aljabar-praktis",
+    "title": "SPLDV: Cara Gampang Selesaikan Persamaan Linear",
+    "category": "TIU",
+    "topic": "Aljabar Praktis",
+    "materi": "tiu-aljabar-praktis",
+    "description": "Selesaikan sistem persamaan linear dua variabel dengan langkah eliminasi dan substitusi yang mudah diikuti.",
+    "youtubeId": "METhQXENH0c",
+    "channel": "Lianna Nathania",
+    "durationSec": 111,
+    "points": [
+      "Terjemahkan informasi soal menjadi persamaan.",
+      "Gunakan eliminasi atau substitusi untuk menemukan nilai variabel.",
+      "Cek kembali jawaban dengan memasukkannya ke persamaan awal."
+    ]
+  },
+  {
+    "id": "pancasila",
+    "title": "Lini Masa Sejarah Lahirnya Pancasila",
+    "category": "TWK",
+    "topic": "Sejarah Perumusan Pancasila",
+    "materi": "twk-pancasila",
+    "description": "Ikuti kronologi perumusan Pancasila dari sidang BPUPKI hingga pengesahan 18 Agustus 1945.",
+    "youtubeId": "XCk8EKu05BA",
+    "channel": "Media Pembelajaran",
+    "durationSec": 133,
+    "points": [
+      "Catat urutan sidang BPUPKI dan tanggal pidato para tokoh.",
+      "Pahami perubahan rumusan Piagam Jakarta menjadi rumusan final.",
+      "Kaitkan tiap peristiwa dengan tanggal dan tokohnya."
+    ]
+  },
+  {
+    "id": "uud-1945",
+    "title": "Peta Pasal Kunci & Kewenangan Lembaga Negara",
+    "category": "TWK",
+    "topic": "UUD 1945 & Pasal Kunci",
+    "materi": "twk-uud-1945",
+    "description": "Hafalkan pasal kunci UUD 1945 dan bedakan kewenangan lembaga negara yang sering tertukar di TWK.",
+    "youtubeId": "9wIzI2BsrVI",
+    "channel": "AL",
+    "durationSec": 94,
+    "points": [
+      "Bedakan kewenangan MK, MA, KY, dan DPR.",
+      "Ingat perubahan penting setelah amandemen UUD 1945.",
+      "Gunakan kata kunci pasal untuk menjawab soal dengan cepat."
+    ]
+  },
+  {
+    "id": "tkp-strategi",
+    "title": "Trik Skor 5 vs Jebakan Skor 4 di TKP",
+    "category": "TKP",
+    "topic": "Strategi TKP",
+    "materi": "tkp-pelayanan-publik",
+    "description": "Kenali ciri opsi berskor 5 dan alasan opsi yang terlihat baik justru hanya bernilai 4.",
+    "youtubeId": "54tJa8VRb4Y",
+    "channel": "Saku ASN",
+    "durationSec": 104,
+    "points": [
+      "Opsi skor 5 menyelesaikan masalah sesuai prosedur dan mengutamakan kepentingan publik.",
+      "Waspadai opsi yang baik tetapi melanggar aturan atau merugikan pihak lain.",
+      "Hindari opsi pasif, ekstrem, atau menyalahkan orang lain."
+    ]
+  }
+]
