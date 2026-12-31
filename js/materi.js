@@ -172,7 +172,7 @@
     var catClass = item.category.toLowerCase();
 
     return (
-      '<a class="material-card' + (done ? " is-done" : "") + '" href="materi.html?slug=' + encodeURIComponent(item.id) + '">' +
+      '<a class="material-card' + (done ? " is-done" : "") + '" data-cat="' + catClass + '" href="materi.html?slug=' + encodeURIComponent(item.id) + '">' +
       '<div class="material-top">' +
       '<span class="chip cat-' + catClass + '">' + UI.escapeHtml(item.category) + "</span>" +
       (done
@@ -400,7 +400,7 @@
           ? '<div class="content-note">' + UI.icon("lightbulb") + "<div>" + UI.escapeHtml(section.note) + "</div></div>"
           : "";
         return (
-          '<section class="content-section card">' +
+          '<section class="content-section">' +
           '<span class="section-num">' + String(sectionIndex + 1).padStart(2, "0") + "</span>" +
           "<h2>" + UI.escapeHtml(section.heading) + "</h2>" +
           paragraphs + bullets + note +
@@ -416,64 +416,66 @@
       .map(function (text) { return "<li>" + UI.escapeHtml(text) + "</li>"; })
       .join("");
 
-    var heroHtml =
-      '<header class="detail-hero card">' +
-      '<div class="material-top">' +
-      '<span class="chip cat-' + catClass + '">' + UI.escapeHtml(item.category + " • " + meta.short) + "</span>" +
-      (done ? '<span class="badge badge-success">' + UI.icon("checkCircle") + " Selesai dipelajari</span>" : "") +
-      "</div>" +
-      "<h1>" + UI.escapeHtml(item.title) + "</h1>" +
-      "<p>" + UI.escapeHtml(item.summary) + "</p>" +
-      '<div class="meta-row">' +
-      '<span class="meta-item">' + UI.icon("clock") + item.readMinutes + " menit baca</span>" +
-      '<span class="meta-item">' + UI.icon("layers") + (item.sections || []).length + " bagian</span>" +
-      (item.video ? '<span class="meta-item">' + UI.icon("video") + "1 video</span>" : "") +
-      (item.practice && item.practice.length ? '<span class="meta-item">' + UI.icon("target") + item.practice.length + " soal praktik</span>" : "") +
-      '<span class="meta-item">' + UI.icon("sparkles") + UI.escapeHtml(item.difficulty || "Materi") + "</span>" +
-      "</div>" +
-      "</header>";
+    var insightHtml = "";
+    if (keyHtml || tipHtml) {
+      insightHtml =
+        '<section class="insight">' +
+        (keyHtml
+          ? '<div class="insight-group"><h2 class="insight-title">' + UI.icon("target") + "Poin kunci</h2><ul class=\"key-list\">" + keyHtml + "</ul></div>"
+          : "") +
+        (tipHtml
+          ? '<div class="insight-group"><h2 class="insight-title">' + UI.icon("lightbulb") + "Tips ujian</h2><ol class=\"tip-list\">" + tipHtml + "</ol></div>"
+          : "") +
+        "</section>";
+    }
 
-    var asideHtml =
-      '<aside class="detail-aside">' +
-      '<div class="aside-card card"><h2>' + UI.icon("target") + 'Poin kunci</h2><ul class="key-list">' + keyHtml + "</ul></div>" +
-      '<div class="aside-card card"><h2>' + UI.icon("lightbulb") + 'Tips ujian</h2><ol class="tip-list">' + tipHtml + "</ol></div>" +
-      '<div class="aside-card card">' +
-      (done ? '<p class="detail-progress-note">' + UI.icon("checkCircle") + "Sudah ditandai selesai</p>" : "") +
-      '<div class="detail-actions">' +
-      '<button type="button" class="btn btn-block ' + (done ? "btn-ghost" : "btn-soft") + '" data-action="toggle-complete" data-id="' + UI.escapeHtml(item.id) + '">' +
+    var actionsHtml =
+      '<div class="reader-actions">' +
+      '<button type="button" class="btn ' + (done ? "btn-ghost" : "btn-soft") + '" data-action="toggle-complete" data-id="' + UI.escapeHtml(item.id) + '">' +
       UI.icon(done ? "refresh" : "checkCircle") +
       "<span>" + (done ? "Batalkan tanda selesai" : "Tandai sudah dipelajari") + "</span></button>" +
-      '<a class="btn btn-primary btn-block" href="tryout.html?mode=latihan&kategori=' + meta.code + '">' +
-      UI.icon("clipboard") + "<span>Latihan soal " + meta.code + "</span></a>" +
-      "</div></div>" +
-      "</aside>";
+      '<a class="btn btn-primary" href="tryout.html?mode=latihan&kategori=' + meta.code + '">' +
+      UI.icon("clipboard") + "<span>Latihan " + meta.code + "</span></a>" +
+      "</div>";
 
     var navHtml = "";
     if (prev || next) {
       navHtml =
         '<nav class="detail-nav" aria-label="Materi sebelumnya dan berikutnya">' +
         (prev
-          ? '<a class="btn btn-ghost btn-sm" href="materi.html?slug=' + encodeURIComponent(prev.id) + '"><span data-icon="arrowLeft"></span>' + UI.escapeHtml(prev.category) + " sebelumnya</a>"
+          ? '<a class="detail-nav-link" href="materi.html?slug=' + encodeURIComponent(prev.id) + '"><span class="detail-nav-dir">' + UI.icon("arrowLeft") + "Sebelumnya</span><strong>" + UI.escapeHtml(prev.title) + "</strong></a>"
           : "<span></span>") +
         (next
-          ? '<a class="btn btn-ghost btn-sm" href="materi.html?slug=' + encodeURIComponent(next.id) + '">' + UI.escapeHtml(next.category) + ' berikutnya<span data-icon="arrowRight"></span></a>'
+          ? '<a class="detail-nav-link is-next" href="materi.html?slug=' + encodeURIComponent(next.id) + '"><span class="detail-nav-dir">Berikutnya' + UI.icon("arrowRight") + "</span><strong>" + UI.escapeHtml(next.title) + "</strong></a>"
           : "") +
         "</nav>";
     }
 
     els.detail.innerHTML =
       '<a class="back-link" href="materi.html"><span data-icon="arrowLeft"></span>Semua materi</a>' +
-      heroHtml +
-      '<div class="detail-layout">' +
-      '<article class="detail-main">' +
+      '<article class="reader cat-' + catClass + '">' +
+      '<header class="reader-head">' +
+      '<div class="material-top">' +
+      '<span class="chip cat-' + catClass + '">' + UI.escapeHtml(item.category + " • " + meta.short) + "</span>" +
+      (done ? '<span class="badge badge-success">' + UI.icon("checkCircle") + " Selesai</span>" : "") +
+      "</div>" +
+      "<h1>" + UI.escapeHtml(item.title) + "</h1>" +
+      '<p class="reader-lead">' + UI.escapeHtml(item.summary) + "</p>" +
+      '<div class="meta-row">' +
+      '<span class="meta-item">' + UI.icon("clock") + item.readMinutes + " menit</span>" +
+      (item.video ? '<span class="meta-item">' + UI.icon("video") + "1 video</span>" : "") +
+      (item.practice && item.practice.length ? '<span class="meta-item">' + UI.icon("target") + item.practice.length + " soal praktik</span>" : "") +
+      '<span class="meta-item">' + UI.icon("sparkles") + UI.escapeHtml(item.difficulty || "Materi") + "</span>" +
+      "</div>" +
+      "</header>" +
+      actionsHtml +
       videoBlockHtml(item) +
       formulaBlockHtml(item) +
-      sectionsHtml +
+      '<div class="reader-body">' + sectionsHtml + "</div>" +
+      insightHtml +
       practiceBlockHtml(item) +
       navHtml +
-      "</article>" +
-      asideHtml +
-      "</div>";
+      "</article>";
 
     UI.hydrateIcons(els.detail);
   }

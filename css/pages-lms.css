@@ -398,12 +398,36 @@
 
 .material-video {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: stretch;
   overflow: hidden;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
   color: var(--text);
   text-decoration: none;
   transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.material-video .material-video-thumb {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 82px;
+}
+
+.material-video .material-video-play {
+  width: 40px;
+  height: 40px;
+}
+
+.material-video .material-video-play .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.material-video .material-video-duration {
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.66rem;
 }
 
 .material-video:hover {
@@ -415,8 +439,9 @@
 .material-video-body {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 1.1rem;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
   min-width: 0;
 }
 
@@ -425,7 +450,7 @@
   align-items: center;
   gap: 0.35rem;
   color: var(--cyan);
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -433,30 +458,41 @@
 
 .material-video-body strong {
   color: var(--heading);
-  font-size: 1.08rem;
-  line-height: 1.3;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .material-video-body > span:last-child {
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
+  display: none;
 }
 
 .formula-card {
-  border-color: rgba(130, 170, 255, 0.28);
+  margin-bottom: 0.35rem;
+  padding: 0.95rem 1.05rem;
+  border-color: rgba(230, 188, 106, 0.26);
+  border-radius: 18px;
   background:
-    radial-gradient(110% 140% at 0% 0%, rgba(111, 214, 192, 0.12), transparent 55%),
+    radial-gradient(110% 140% at 0% 0%, rgba(230, 188, 106, 0.14), transparent 58%),
     var(--glass-bg);
+}
+
+[data-theme="light"] .formula-card {
+  background:
+    radial-gradient(110% 140% at 0% 0%, rgba(143, 100, 20, 0.1), transparent 58%),
+    var(--surface);
 }
 
 .formula-label {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-bottom: 0.55rem;
-  color: var(--mint);
-  font-size: 0.74rem;
+  margin-bottom: 0.45rem;
+  color: var(--lime);
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -473,7 +509,17 @@
 
 .practice-block {
   margin-top: 1.25rem;
-  padding: 1.2rem 1.1rem;
+  padding: 1.05rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(130, 170, 255, 0.14), transparent 62%),
+    var(--surface-2);
+  box-shadow: none;
+}
+
+[data-theme="light"] .practice-block {
+  background: rgba(47, 95, 179, 0.06);
 }
 
 .practice-head {
@@ -500,14 +546,22 @@
 
 .practice-list {
   display: grid;
-  gap: 0.9rem;
+  gap: 0;
 }
 
 .practice-item {
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface-2);
+  padding: 0.95rem 0 0;
+  margin-top: 0.95rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.practice-item:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .practice-question {
