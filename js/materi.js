@@ -170,26 +170,19 @@
   function cardHtml(item) {
     var done = Store.isMaterialCompleted(item.id);
     var catClass = item.category.toLowerCase();
-    var tags = (item.tags || [])
-      .slice(0, 3)
-      .map(function (tag) { return '<span class="tag">' + UI.escapeHtml(tag) + "</span>"; })
-      .join("");
 
     return (
       '<a class="material-card' + (done ? " is-done" : "") + '" href="materi.html?slug=' + encodeURIComponent(item.id) + '">' +
       '<div class="material-top">' +
       '<span class="chip cat-' + catClass + '">' + UI.escapeHtml(item.category) + "</span>" +
       (done
-        ? '<span class="badge badge-success"><span data-icon="checkCircle"></span>Selesai</span>'
+        ? '<span class="badge badge-success">' + UI.icon("checkCircle") + "Selesai</span>"
         : '<span class="badge">' + UI.escapeHtml(item.difficulty || "Materi") + "</span>") +
       "</div>" +
       '<h3 class="material-title">' + UI.escapeHtml(item.title) + "</h3>" +
       '<p class="material-summary">' + UI.escapeHtml(item.summary) + "</p>" +
-      (tags ? '<div class="material-tags">' + tags + "</div>" : "") +
       '<div class="material-foot">' +
-      '<span class="meta-item"><span data-icon="clock"></span>' + item.readMinutes + " menit baca</span>" +
-      (item.video ? '<span class="meta-item"><span data-icon="video"></span>Video</span>' : "") +
-      (item.practice && item.practice.length ? '<span class="meta-item"><span data-icon="target"></span>Kuis</span>' : "") +
+      '<span class="meta-item"><span data-icon="clock"></span>' + item.readMinutes + " mnt</span>" +
       '<span class="material-cta">' + (done ? "Baca lagi" : "Pelajari") + '<span data-icon="arrowRight"></span></span>' +
       "</div>" +
       "</a>"

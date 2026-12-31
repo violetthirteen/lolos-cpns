@@ -729,17 +729,19 @@
 
 .material-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
 }
 
 .material-card {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.1rem;
+  gap: 0.45rem;
+  height: 100%;
+  min-width: 0;
+  padding: 0.85rem;
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 20px;
   background: var(--glass-bg);
   color: var(--text);
   text-decoration: none;
@@ -764,20 +766,46 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.3rem;
+}
+
+.material-top .chip {
+  padding: 0.18rem 0.45rem;
+  font-size: 0.65rem;
+}
+
+.material-top .badge {
+  gap: 0.2rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.material-top .badge .icon {
+  width: 12px;
+  height: 12px;
 }
 
 .material-title {
   margin: 0;
-  font-size: 1.06rem;
-  line-height: 1.32;
+  font-size: 0.94rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .material-summary {
   margin: 0;
   color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.58;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .material-tags {
@@ -801,23 +829,36 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.65rem;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--border);
+}
+
+.material-foot .meta-item {
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.material-foot .meta-item .icon {
+  width: 13px;
+  height: 13px;
 }
 
 .material-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
   color: var(--cyan);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 750;
+  white-space: nowrap;
 }
 
 .material-cta .icon {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 /* ---------- Detail materi ---------- */
@@ -1078,6 +1119,22 @@
 
   .material-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .material-card {
+    padding: 1rem;
+    border-radius: 22px;
+    gap: 0.55rem;
+  }
+
+  .material-title {
+    font-size: 1.02rem;
+  }
+
+  .material-summary {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 3;
   }
 
   .value-grid {
