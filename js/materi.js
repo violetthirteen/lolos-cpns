@@ -441,7 +441,7 @@
     var navHtml = "";
     if (prev || next) {
       navHtml =
-        '<nav class="detail-nav" aria-label="Materi sebelumnya dan berikutnya">' +
+        '<nav class="detail-nav' + (prev && next ? "" : " is-single") + '" aria-label="Materi sebelumnya dan berikutnya">' +
         (prev
           ? '<a class="detail-nav-link" href="materi.html?slug=' + encodeURIComponent(prev.id) + '"><span class="detail-nav-dir">' + UI.icon("arrowLeft") + "Sebelumnya</span><strong>" + UI.escapeHtml(prev.title) + "</strong></a>"
           : "<span></span>") +
