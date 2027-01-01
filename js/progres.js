@@ -50,12 +50,21 @@
   function render() {
     var progress = Store.get().progress;
     var readiness = Store.readiness(info);
+    var history = progress.history || [];
+    var log = Array.isArray(progress.activityLog) ? progress.activityLog : [];
+    var isBlank = !history.length && !log.length && !progress.answered;
+
     content.innerHTML =
       renderReadiness(readiness) +
       renderOverview(progress) +
-      renderPanels(progress) +
-      renderTryoutHistory(progress) +
-      renderLearningHistory(progress) +
+      (isBlank
+        ? '<div class="progress-blank card">' +
+          UI.icon("rocket") +
+          "<strong>Belum ada aktivitas</strong>" +
+          "<p>Kerjakan satu latihan atau buka satu materi untuk mulai mengisi progres.</p>" +
+          '<a class="btn btn-primary btn-sm" href="tryout.html">Mulai latihan</a>' +
+          "</div>"
+        : renderPanels(progress) + renderTryoutHistory(progress) + renderLearningHistory(progress)) +
       renderGamification() +
       renderDangerZone();
     UI.hydrateIcons(content);
@@ -110,10 +119,10 @@
       .join("");
 
     var checks = [
-      { label: "Ambang batas", value: r.thresholdsMet + "/3", ok: r.thresholdsMet === 3, icon: "target" },
-      { label: "Tryout lengkap", value: r.examPassed ? "Lulus" : "Belum", ok: r.examPassed, icon: "clipboard" },
-      { label: "Cakupan belajar", value: r.coverage + "%", ok: r.coverage >= 50, icon: "layers" },
-      { label: "Konsistensi 14 hari", value: r.consistency + "%", ok: r.consistency >= 50, icon: "flame" },
+      { label: "Ambang", value: r.thresholdsMet + "/3", ok: r.thresholdsMet === 3, icon: "target" },
+      { label: "Tryout", value: r.examPassed ? "Lulus" : "Belum", ok: r.examPassed, icon: "clipboard" },
+      { label: "Cakupan", value: r.coverage + "%", ok: r.coverage >= 50, icon: "layers" },
+      { label: "Konsistensi", value: r.consistency + "%", ok: r.consistency >= 50, icon: "flame" },
     ];
 
     var checksHtml = checks
@@ -159,7 +168,7 @@
       '<div class="ready-panel-grid">' +
       '<div class="ready-block"><h3>Skor tiap kategori</h3><div class="ready-cat-list">' + catRows + "</div></div>" +
       '<div class="ready-block"><h3>Komponen indeks</h3><div class="ready-comps">' + compHtml + "</div>" +
-      '<p class="ready-foot">Skor kategori = rata-rata berbobot 6 sesi terakhir. Siap tempur jika indeks ≥ 75, ketiga ambang terpenuhi, dan lulus Tryout Lengkap. Skor simulasi, bukan skor resmi.</p></div>' +
+      '<p class="ready-foot">Skor simulasi, bukan skor resmi. Indeks 75 + 3 ambang + lulus Tryout Lengkap = siap tempur.</p></div>' +
       "</div>" +
       '<a class="ready-next" href="' + rec.href + '">' +
       '<span class="ready-next-icon">' + UI.icon(rec.icon) + "</span>" +
@@ -528,23 +537,25 @@
       "</div>" +
       "</div>" +
       "</div>" +
-      '<div class="badge-panel card" aria-labelledby="badge-heading">' +
-      '<div class="panel-head"><h2 id="badge-heading">' + UI.icon("medal") + "Lencana</h2><span>" + g.badgeCount + "/" + g.badgeTotal + " diraih</span></div>" +
+      '<details class="badge-details card">' +
+      "<summary>" +
+      '<span class="badge-summary-title">' + UI.icon("medal") + "Lencana</span>" +
+      '<span class="badge-summary-count">' + g.badgeCount + "/" + g.badgeTotal + " diraih" + UI.icon("chevronDown") + "</span>" +
+      "</summary>" +
       '<div class="badge-grid">' + badgesHtml + "</div>" +
-      "</div>" +
+      "</details>" +
       "</section>"
     );
   }
 
   function renderDangerZone() {
     return (
-      '<div class="danger-zone">' +
-      "<div>" +
-      '<h2>' + UI.icon("trash") + "Hapus semua progres</h2>" +
+      '<details class="danger-details">' +
+      "<summary>" + UI.icon("trash") + "Hapus semua progres" + UI.icon("chevronDown") + "</summary>" +
+      '<div class="danger-body">' +
       "<p>Riwayat, statistik, dan tanda materi selesai di perangkat ini akan dihapus permanen.</p>" +
-      "</div>" +
       '<button type="button" class="btn btn-danger btn-sm" data-action="reset-progress">' + UI.icon("trash") + "<span>Hapus progres</span></button>" +
-      "</div>"
+      "</div></details>"
     );
   }
 

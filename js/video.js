@@ -153,7 +153,7 @@
     var catClass = String(video.category || "").toLowerCase();
     var lengthText = compact ? UI.formatDurationLong(video.durationSec) : UI.formatDurationLong(video.durationSec);
     return (
-      '<a class="video-card card' + (watched ? " is-watched" : "") + '" href="video.html?v=' + encodeURIComponent(video.id) + '">' +
+      '<a class="video-card card' + (watched ? " is-watched" : "") + '" data-cat="' + UI.escapeHtml(catClass) + '" href="video.html?v=' + encodeURIComponent(video.id) + '">' +
       '<span class="video-thumb">' +
       '<img src="' + UI.escapeHtml(posterUrl(video)) + '" alt="" loading="lazy" width="480" height="360">' +
       '<span class="video-play">' + UI.icon("play") + "</span>" +
@@ -165,8 +165,7 @@
       (watched ? '<span class="badge badge-success">' + UI.icon("checkCircle") + " Ditonton</span>" : "") +
       "</span>" +
       "<strong>" + UI.escapeHtml(video.title) + "</strong>" +
-      "<span>" + UI.escapeHtml(video.description) + "</span>" +
-      '<span class="video-meta">' + UI.icon("clock") + UI.escapeHtml(lengthText) + " • " + UI.escapeHtml(video.topic || video.category) + "</span>" +
+      '<span class="video-meta">' + UI.icon("clock") + UI.escapeHtml(lengthText) + "</span>" +
       "</span>" +
       "</a>"
     );

@@ -367,29 +367,24 @@
       var count = questionCountFor(tryout);
       var chipClass = meta ? "cat-" + tryout.category.toLowerCase() : "cat-tiu";
       var iconName = tryout.mode === "tryout" ? "clipboard" : meta ? meta.icon : "layers";
-      var categories = (tryout.categories || []).join(" • ");
+      var composition = tryout.composition
+        ? Object.keys(tryout.composition).map(function (k) { return k + " " + tryout.composition[k]; }).join(" • ")
+        : (tryout.categories || []).join(" • ");
       var featured = Boolean(tryout.featured);
 
       html +=
-        '<article class="tryout-card card' + (featured ? " is-featured" : "") + '">' +
+        '<article class="tryout-card' + (featured ? " is-featured" : "") + '" data-cat="' + (tryout.category ? tryout.category.toLowerCase() : "mix") + '">' +
         '<div class="tryout-card-head">' +
         '<span class="tryout-icon">' + UI.icon(iconName) + "</span>" +
         '<span class="chip ' + chipClass + '">' + UI.escapeHtml(tryout.label || (tryout.mode === "tryout" ? "Tryout" : "Latihan")) + "</span>" +
         "</div>" +
         "<h3>" + UI.escapeHtml(tryout.title) + "</h3>" +
-        "<p>" + UI.escapeHtml(tryout.description) + "</p>" +
-        '<div class="meta-row">' +
-        '<span class="meta-item">' + UI.icon("list") + count + " soal</span>" +
-        '<span class="meta-item">' + UI.icon("clock") + UI.escapeHtml(tryout.durationMinutes) + " menit</span>" +
-        '<span class="meta-item">' + UI.icon("layers") + UI.escapeHtml(categories) + "</span>" +
-        (tryout.composition
-          ? '<span class="meta-item">' + UI.icon("target") +
-            Object.keys(tryout.composition).map(function (k) { return k + " " + tryout.composition[k]; }).join(" • ") +
-            "</span>"
-          : "") +
+        '<p class="tryout-comp">' + UI.escapeHtml(composition) + "</p>" +
+        '<div class="tryout-foot">' +
+        '<span class="tryout-meta">' + count + " soal • " + UI.escapeHtml(tryout.durationMinutes) + " menit</span>" +
+        '<button type="button" class="tryout-go' + (featured ? " is-primary" : "") + '" data-start="' + UI.escapeHtml(tryout.id) + '">' +
+        "Mulai" + UI.icon("arrowRight") + "</button>" +
         "</div>" +
-        '<button type="button" class="btn ' + (featured ? "btn-primary" : "btn-ghost") + '" data-start="' + UI.escapeHtml(tryout.id) + '">' +
-        UI.icon("play") + "<span>Mulai</span></button>" +
         "</article>";
     });
     html += "</div>";
@@ -410,26 +405,25 @@
       });
     if (topicList.length) {
       html +=
-        '<section class="topic-section" aria-labelledby="topic-heading">' +
-        '<div class="section-head"><div>' +
-        '<span class="eyebrow">Fokus satu topik</span>' +
-        '<h2 id="topic-heading">Latihan per topik</h2>' +
-        "<p>Pilih topik yang ingin kamu perdalam. 10 soal acak dengan timer 10 menit dan pembahasan langkah demi langkah.</p>" +
-        "</div></div>" +
+        '<details class="topic-details">' +
+        "<summary>" +
+        '<span class="topic-summary-title">' + UI.icon("layers") + "Latihan per topik</span>" +
+        '<span class="topic-summary-count">' + topicList.length + " topik" + UI.icon("chevronDown") + "</span>" +
+        "</summary>" +
+        '<p class="topic-hint">10 soal acak • 10 menit • pembahasan langsung</p>' +
         '<div class="topic-grid">' +
         topicList
           .map(function (t) {
             var url = "tryout.html?topik=" + encodeURIComponent(t.topic) + "&kategori=" + encodeURIComponent(t.category);
             return (
-              '<a class="topic-card card" href="' + url + '">' +
-              '<span class="chip cat-' + t.category.toLowerCase() + '">' + UI.escapeHtml(t.category) + "</span>" +
-              '<strong>' + UI.escapeHtml(t.topic) + "</strong>" +
-              '<span class="topic-meta">' + UI.icon("list") + t.count + " soal tersedia" + UI.icon("arrowRight") + "</span>" +
+              '<a class="topic-card" data-cat="' + t.category.toLowerCase() + '" href="' + url + '">' +
+              '<span class="topic-name">' + UI.escapeHtml(t.topic) + "</span>" +
+              '<span class="topic-cat cat-' + t.category.toLowerCase() + '">' + UI.escapeHtml(t.category) + "</span>" +
               "</a>"
             );
           })
           .join("") +
-        "</div></section>";
+        "</div></details>";
     }
 
     els.menu.innerHTML = html;
