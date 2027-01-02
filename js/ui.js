@@ -145,10 +145,10 @@
   }
 
   function applyTheme(theme) {
-    var safeTheme = theme === "light" ? "light" : "dark";
+    var safeTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = safeTheme;
     var meta = qs('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", safeTheme === "light" ? "#fafafa" : "#000000");
+    if (meta) meta.setAttribute("content", safeTheme === "light" ? "#f7f9fc" : "#000000");
     updateThemeToggles(safeTheme);
   }
 

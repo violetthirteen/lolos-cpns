@@ -10,7 +10,7 @@
       brandName: "Lolos CPNS",
       brandTagline: "Belajar SKD lebih terarah",
       storageKey: "lolos-cpns:v1",
-      defaultTheme: "dark",
+      defaultTheme: "light",
 
       /*
        * Kosongkan untuk memakai file statis di folder data/.

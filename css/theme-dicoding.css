@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Tema terang — bahasa visual ala Dicoding
+   Bersih, lapang, biru lembut, tombol utama navy; tetap ada bayangan &
+   gradasi halus supaya tidak terasa datar.
+   Dimuat paling akhir sehingga menimpa seluruh token tema terang lama.
+   ========================================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Dasar halaman: putih kebiruan, bukan abu mati */
+  --bg: #f6f8fc;
+  --bg-soft: #edf3fb;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-2: #f2f6fc;
+  --surface-hover: #e8f0fb;
+  --border: #e4eaf4;
+  --border-strong: #cddaea;
+  --text: #1c2733;
+  --text-soft: #35455a;
+  --muted: #64748b;
+  --heading: #0b2545;
+
+  /* Aksen biru Dicoding */
+  --cyan: #1467e0;
+  --blue: #1467e0;
+  --mint: #0f8a76;
+  --lime: #b4700a;
+  --violet: #6741d9;
+
+  --twk: #1f6fe5;
+  --twk-bg: rgba(31, 111, 229, 0.1);
+  --twk-border: rgba(31, 111, 229, 0.24);
+  --twk-glow: rgba(31, 111, 229, 0.16);
+  --tiu: #b45309;
+  --tiu-bg: rgba(217, 119, 6, 0.12);
+  --tiu-border: rgba(217, 119, 6, 0.26);
+  --tiu-glow: rgba(217, 119, 6, 0.16);
+  --tkp: #6741d9;
+  --tkp-bg: rgba(103, 65, 217, 0.1);
+  --tkp-border: rgba(103, 65, 217, 0.24);
+  --tkp-glow: rgba(103, 65, 217, 0.16);
+  --accent-soft: rgba(31, 111, 229, 0.1);
+
+  --success: #157f5c;
+  --success-bg: rgba(21, 127, 92, 0.11);
+  --danger: #c8334a;
+  --danger-ink: #ffffff;
+  --danger-bg: rgba(200, 51, 74, 0.09);
+  --warn: #a45f06;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --track: #e5ecf6;
+
+  /* Tombol utama: navy pekat khas Dicoding, dengan gradasi tipis */
+  --grad: linear-gradient(180deg, #1a4a86 0%, #0d2f5c 55%, #0b2545 100%);
+  --grad-text: linear-gradient(100deg, #0b2545 8%, #1467e0 92%);
+  --grad-soft: linear-gradient(180deg, #f4f8ff 0%, #e9f2ff 100%);
+  --glass-bg: #ffffff;
+  --glass-filter: blur(10px) saturate(140%);
+  --glow: 0 1px 2px rgba(13, 38, 76, 0.06), 0 14px 34px -20px rgba(13, 38, 76, 0.34);
+  --shadow-sm: 0 1px 2px rgba(13, 38, 76, 0.07), 0 6px 16px -12px rgba(13, 38, 76, 0.3);
+  --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px rgba(11, 37, 69, 0.62);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --overlay: rgba(9, 22, 40, 0.42);
+  --focus: #1467e0;
+  --btn-ink: #ffffff;
+}
+
+[data-theme="light"] body {
+  background: var(--bg);
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(78% 40% at 50% -14%, rgba(45, 140, 255, 0.2), transparent 68%),
+    radial-gradient(44% 34% at 102% 4%, rgba(120, 90, 255, 0.09), transparent 70%),
+    radial-gradient(40% 32% at -4% 26%, rgba(45, 140, 255, 0.08), transparent 72%);
+}
+
+/* ---------- Tipografi ---------- */
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] .hero-title,
+[data-theme="light"] .eyebrow,
+[data-theme="light"] .btn,
+[data-theme="light"] .chip,
+[data-theme="light"] .filter-chip {
+  font-family: var(--font-display);
+  font-feature-settings: normal;
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4 {
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+}
+
+[data-theme="light"] h1 {
+  font-size: clamp(1.7rem, 4.6vw, 2.85rem);
+  line-height: 1.14;
+}
+
+[data-theme="light"] h2 {
+  font-size: clamp(1.24rem, 2.8vw, 1.72rem);
+}
+
+[data-theme="light"] h3 {
+  font-size: clamp(1.02rem, 2vw, 1.2rem);
+}
+
+[data-theme="light"] p {
+  color: var(--text-soft);
+}
+
+[data-theme="light"] .eyebrow {
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+[data-theme="light"] .eyebrow::before {
+  background: var(--cyan);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(20, 103, 224, 0.16);
+  color: var(--heading);
+}
+
+/* ---------- Header & navigasi ---------- */
+
+[data-theme="light"] .site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.05);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+}
+
+[data-theme="light"] .brand-mark {
+  background: linear-gradient(155deg, #1d4f8f 0%, #0d2f5c 62%, #0b2545 100%);
+  border-color: rgba(11, 37, 69, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -10px rgba(11, 37, 69, 0.75);
+}
+
+[data-theme="light"] .brand-text strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="light"] .brand-text small {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="light"] .main-nav {
+  gap: 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  color: var(--text-soft);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-theme="light"] .nav-link:hover {
+  background: var(--surface-2);
+  color: var(--heading);
+}
+
+[data-theme="light"] .nav-link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--cyan);
+  box-shadow: none;
+}
+
+[data-theme="light"] .nav-link[aria-current="page"] .icon {
+  color: var(--cyan);
+}
+
+[data-theme="light"] .bottom-nav {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.06), 0 18px 40px -16px rgba(13, 38, 76, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+[data-theme="light"] .bottom-nav a {
+  border-radius: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+[data-theme="light"] .bottom-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--cyan);
+}
+
+[data-theme="light"] .icon-btn {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text-soft);
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .icon-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--heading);
+}
+
+[data-theme="light"] .user-chip {
+  background: var(--surface-2);
+  border-color: var(--border);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-theme="light"] .user-avatar {
+  background: linear-gradient(180deg, #1a4a86, #0b2545);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- Kartu ---------- */
+
+[data-theme="light"] .card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--glow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Tombol ---------- */
+
+[data-theme="light"] .btn {
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[data-theme="light"] .btn-primary {
+  background: var(--grad);
+  color: #ffffff;
+  box-shadow: var(--btn-shadow);
+}
+
+[data-theme="light"] .btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: var(--btn-shadow), 0 6px 18px -8px rgba(20, 103, 224, 0.55);
+}
+
+[data-theme="light"] .btn-ghost {
+  background: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--heading);
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: #b9cbe3;
+}
+
+[data-theme="light"] .btn-outline {
+  border-color: var(--border-strong);
+  color: var(--heading);
+}
+
+[data-theme="light"] .btn-outline:hover {
+  background: var(--surface-2);
+  border-color: var(--cyan);
+}
+
+[data-theme="light"] .btn-soft {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--heading);
+}
+
+[data-theme="light"] .btn-danger {
+  background: linear-gradient(180deg, #db4258, #c8334a);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -10px rgba(200, 51, 74, 0.7);
+}
+
+[data-theme="light"] .btn-sm {
+  border-radius: 10px;
+}
+
+[data-theme="light"] .btn-lg {
+  border-radius: 14px;
+}
+
+/* ---------- Chip, badge, filter ---------- */
+
+[data-theme="light"] .chip {
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="light"] .chip.cat-twk {
+  background: var(--twk-bg);
+  border-color: transparent;
+  color: var(--twk);
+}
+
+[data-theme="light"] .chip.cat-tiu {
+  background: var(--tiu-bg);
+  border-color: transparent;
+  color: var(--tiu);
+}
+
+[data-theme="light"] .chip.cat-tkp {
+  background: var(--tkp-bg);
+  border-color: transparent;
+  color: var(--tkp);
+}
+
+[data-theme="light"] .badge {
+  background: var(--surface-2);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+[data-theme="light"] .filter-chip {
+  border-radius: 10px;
+  border-color: var(--border);
+  background: #ffffff;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+[data-theme="light"] .filter-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--heading);
+}
+
+[data-theme="light"] .filter-chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1a4a86, #0b2545);
+  border-color: #0b2545;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -10px rgba(11, 37, 69, 0.7);
+}
+
+/* ---------- Toolbar & input ---------- */
+
+[data-theme="light"] .search-field input,
+[data-theme="light"] .login-input-wrap input {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--heading);
+}
+
+[data-theme="light"] .search-field input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(20, 103, 224, 0.14);
+}
+
+/* ---------- Toast, modal ---------- */
+
+[data-theme="light"] .toast {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.06), 0 18px 40px -18px rgba(13, 38, 76, 0.4);
+}
+
+[data-theme="light"] .modal {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 24px 60px -22px rgba(13, 38, 76, 0.5);
+}
+
+/* ---------- Aksen kategori materi ---------- */
+
+[data-theme="light"] .reader.cat-twk { --nav-accent: #1f6fe5; --nav-accent-soft: rgba(31, 111, 229, 0.1); --nav-accent-border: rgba(31, 111, 229, 0.28); --nav-accent-glow: rgba(31, 111, 229, 0.16); }
+[data-theme="light"] .reader.cat-tiu { --nav-accent: #b45309; --nav-accent-soft: rgba(217, 119, 6, 0.12); --nav-accent-border: rgba(217, 119, 6, 0.3); --nav-accent-glow: rgba(217, 119, 6, 0.16); }
+[data-theme="light"] .reader.cat-tkp { --nav-accent: #6741d9; --nav-accent-soft: rgba(103, 65, 217, 0.1); --nav-accent-border: rgba(103, 65, 217, 0.28); --nav-accent-glow: rgba(103, 65, 217, 0.16); }
+
+/* ---------- Login ---------- */
+
+[data-theme="light"] .login-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.06), 0 28px 60px -28px rgba(13, 38, 76, 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .login-brand img {
+  box-shadow: 0 8px 20px -10px rgba(11, 37, 69, 0.6);
+}
+
+[data-theme="light"] .login-card h1 {
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Panel baca materi ---------- */
+
+[data-theme="light"] .reader {
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--glow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .reader::before {
+  top: -150px;
+  right: -120px;
+  width: 330px;
+  height: 330px;
+  opacity: 0.85;
+}
+
+[data-theme="light"] .reader.cat-twk {
+  background: linear-gradient(180deg, #e9f2ff 0%, #ffffff 48%);
+}
+
+[data-theme="light"] .reader.cat-tiu {
+  background: linear-gradient(180deg, #fdf3e5 0%, #ffffff 48%);
+}
+
+[data-theme="light"] .reader.cat-tkp {
+  background: linear-gradient(180deg, #f1ecff 0%, #ffffff 48%);
+}
+
+[data-theme="light"] .insight {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f2f8ff 0%, #ffffff 72%);
+}
+
+[data-theme="light"] .material-video {
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .formula-card {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff8ec 0%, #ffffff 78%);
+}
+
+[data-theme="light"] .practice-block {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f2f8ff 0%, #ffffff 78%);
+}
+
+/* ---------- Kartu "Lanjut belajar" ---------- */
+
+[data-theme="light"] .continue-card {
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e6f1ff 0%, #ffffff 64%);
+  box-shadow: var(--glow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Kartu kesiapan ---------- */
+
+[data-theme="light"] .ready-card {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f1f7ff 0%, #ffffff 42%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Hasil tryout ---------- */
+
+[data-theme="light"] .result-hero {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #eaf3ff 0%, #ffffff 62%);
+}
+
+[data-theme="light"] .resume-banner {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff5e3 0%, #ffffff 70%);
+}
+
+[data-theme="light"] .tryout-card.is-featured {
+  background: linear-gradient(150deg, #e8f2ff 0%, #ffffff 62%);
+}

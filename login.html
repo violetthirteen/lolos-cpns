@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Masuk — Lolos CPNS</title>
   <meta name="description" content="Halaman masuk Lolos CPNS. Gunakan username dan password yang diberikan untuk membuka materi, latihan, dan tryout SKD CPNS.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#f7f9fc">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/theme-dicoding.css">
   <script src="js/auth.js"></script>
   <script>
     (function () {
@@ -25,9 +26,9 @@
         var key = "lolos-cpns:v1" + (auth && auth.u ? ":" + auth.u : "");
         var saved = JSON.parse(localStorage.getItem(key) || "null");
         var theme = saved && saved.settings && saved.settings.theme;
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
       } catch (error) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -110,10 +111,10 @@
       }
 
       function applyTheme(theme) {
-        var safe = theme === "light" ? "light" : "dark";
+        var safe = theme === "dark" ? "dark" : "light";
         document.documentElement.dataset.theme = safe;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", safe === "light" ? "#fafafa" : "#000000");
+        if (meta) meta.setAttribute("content", safe === "light" ? "#f7f9fc" : "#000000");
         syncThemeIcon();
       }
 
